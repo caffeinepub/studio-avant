@@ -1,0 +1,130 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0px;
+
+    /* Studio Avant palette */
+    /* Canvas: #B8AE97 warm beige => oklch(0.744 0.025 79) */
+    --canvas: 0.744 0.025 79;
+    /* Ink: #193522 deep forest green => oklch(0.245 0.062 152) */
+    --ink: 0.245 0.062 152;
+    /* Ink-light: #C9BEA4 => oklch(0.78 0.025 80) */
+    --ink-light: 0.78 0.025 80;
+
+    --background: 0.744 0.025 79;
+    --foreground: 0.245 0.062 152;
+    --card: 0.744 0.025 79;
+    --card-foreground: 0.245 0.062 152;
+    --popover: 0.744 0.025 79;
+    --popover-foreground: 0.245 0.062 152;
+    --primary: 0.245 0.062 152;
+    --primary-foreground: 0.744 0.025 79;
+    --secondary: 0.78 0.025 80;
+    --secondary-foreground: 0.245 0.062 152;
+    --muted: 0.78 0.025 80;
+    --muted-foreground: 0.48 0.04 100;
+    --accent: 0.245 0.062 152;
+    --accent-foreground: 0.78 0.025 80;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.245 0.062 152;
+    --input: 0.245 0.062 152;
+    --ring: 0.245 0.062 152;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.744 0.025 79;
+    --sidebar-foreground: 0.245 0.062 152;
+    --sidebar-primary: 0.245 0.062 152;
+    --sidebar-primary-foreground: 0.744 0.025 79;
+    --sidebar-accent: 0.78 0.025 80;
+    --sidebar-accent-foreground: 0.245 0.062 152;
+    --sidebar-border: 0.245 0.062 152;
+    --sidebar-ring: 0.245 0.062 152;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    cursor: none;
+    font-family: "General Sans", ui-sans-serif, system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Hoverable elements cursor reset */
+  a,
+  button,
+  [data-hoverable] {
+    cursor: none;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bebas Neue", sans-serif;
+  }
+
+  .hero-headline {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(80px, 12vw, 160px);
+    line-height: 0.88;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: oklch(0.245 0.062 152);
+  }
+
+  .nav-link {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .card-label {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(24px, 3vw, 38px);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .cut-corner {
+    clip-path: polygon(
+      20px 0%,
+      100% 0%,
+      100% calc(100% - 20px),
+      calc(100% - 20px) 100%,
+      0% 100%,
+      0% 20px
+    );
+  }
+
+  .grain-image {
+    position: relative;
+  }
+
+  .grain-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+}
